@@ -1,0 +1,262 @@
+{
+  "info": {
+    "name": "API Akademik (Week 8)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "1. Create Mahasiswa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Fani Putri\",\n  \"nim\": \"00000000006\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Get semua Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Update Mahasiswa by ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Andi Pratama Updated\",\n  \"nim\": \"00000000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Delete Mahasiswa by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "6"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Tambah Mahasiswa ke Mata Kuliah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/3/matakuliah",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "3",
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matakuliahId\": 1,\n  \"tanggalKelas\": \"2026-12-22\",\n  \"jamKelas\": \"08:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mata Kuliah",
+      "item": [
+        {
+          "name": "1. Create Mata Kuliah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Basis Data\",\n  \"kode\": \"IMT01303303\",\n  \"namaDosen\": \"Siti Aminah\",\n  \"imageUrl\": \"https://picsum.photos/seed/db/400/250\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Get semua Mata Kuliah + Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Get Jadwal Kelas by ID Mata Kuliah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah/1/jadwal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah",
+                "1",
+                "jadwal"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Update Mata Kuliah by ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Visual Programming\",\n  \"kode\": \"IMT01303301\",\n  \"namaDosen\": \"Mychael Maoeretz Engel\",\n  \"imageUrl\": \"https://picsum.photos/seed/vp/400/250\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Delete Mata Kuliah by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

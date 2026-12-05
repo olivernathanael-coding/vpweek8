@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Matakuliah {
+  id        Int     @id @default(autoincrement())
+  nama      String
+  kode      String  @unique
+  namaDosen String  @map("nama_dosen")
+  imageUrl  String? @map("image_url")
+  kelas     Kelas[]
+
+  @@map("matakuliah")
+}
+
+model Mahasiswa {
+  id    Int     @id @default(autoincrement())
+  nama  String
+  nim   String  @unique
+  kelas Kelas[]
+
+  @@map("mahasiswa")
+}
+
+model Kelas {
+  id           Int      @id @default(autoincrement())
+  matakuliahId Int      @map("matakuliah_id")
+  mahasiswaId  Int      @map("mahasiswa_id")
+  tanggalKelas DateTime @map("tanggal_kelas") @db.Date
+  jamKelas     String   @map("jam_kelas") @db.VarChar(5)
+
+  matakuliah Matakuliah @relation(fields: [matakuliahId], references: [id], onDelete: Cascade)
+  mahasiswa  Mahasiswa  @relation(fields: [mahasiswaId], references: [id], onDelete: Cascade)
+
+  @@unique([matakuliahId, mahasiswaId, tanggalKelas, jamKelas])
+  @@index([mahasiswaId])
+  @@map("kelas")
+}
